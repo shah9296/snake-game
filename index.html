@@ -12,7 +12,7 @@
 </head>
 <body>
 <h1>Змейка</h1>
-<p>Счёт: <span id="score">0</span></p>
+<p>Счёт: <span id="score">0</span> | Рекорд: <span id="best">0</span></p>
 <canvas id="game" width="400" height="400"></canvas>
 <p>Управление: стрелки или кнопки. Пробел: начать заново.</p>
 <div><button onclick="turn(0,-1)">↑</button></div>
@@ -29,6 +29,10 @@ const ctx = canvas.getContext("2d");
 const SIZE = 20;    // размер клетки в пикселях
 const CELLS = 20;   // клеток в строке
 let snake, dir, nextDir, food, score, over;
+
+// рекорд хранится в браузере
+let best = Number(localStorage.getItem("snakeBest")) || 0;
+document.getElementById("best").textContent = best;
 
 function reset() {
   snake = [{x:10, y:10}];
@@ -69,6 +73,11 @@ function step() {
   if (eats) {
     score++;
     document.getElementById("score").textContent = score;
+    if (score > best) {
+      best = score;
+      localStorage.setItem("snakeBest", best);
+      document.getElementById("best").textContent = best;
+    }
     placeFood();
   } else {
     snake.pop();
